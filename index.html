@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kopi Senja - Teman Santai Setiap Hari</title>
+    <style>
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: #faf6f0; color: #333; }
+        
+        /* Navigasi */
+        nav { background-color: #3e2723; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; }
+        nav .logo { color: #ffcc80; font-size: 1.5em; font-weight: bold; text-decoration: none; }
+        nav ul { list-style: none; display: flex; gap: 20px; margin: 0; padding: 0; }
+        nav ul li a { color: white; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav ul li a:hover { color: #ffcc80; }
+
+        /* Banner Utama */
+        .hero {
+            background: linear-gradient(rgba(45, 27, 24, 0.7), rgba(45, 27, 24, 0.7)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            color: white; text-align: center; padding: 100px 20px;
+        }
+        .hero h1 { font-size: 3em; margin: 0 0 10px; }
+        .hero p { font-size: 1.2em; max-width: 600px; margin: 0 auto 25px; }
+        .btn-hero { background-color: #d84315; color: white; padding: 12px 28px; text-decoration: none; border-radius: 25px; font-weight: bold; transition: 0.3s; }
+        .btn-hero:hover { background-color: #bf360c; }
+
+        /* Container & Judul Section */
+        .container { max-width: 1000px; margin: 50px auto; padding: 0 20px; }
+        .section-title { text-align: center; color: #3e2723; margin-bottom: 30px; font-size: 2em; }
+
+        /* Grid Menu */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.08); transition: transform 0.3s; text-align: center; padding-bottom: 20px; }
+        .card:hover { transform: translateY(-5px); }
+        .card img { width: 100%; height: 200px; object-fit: cover; }
+        .card h3 { margin: 15px 0 8px; color: #3e2723; }
+        .card p { padding: 0 15px; font-size: 0.95em; color: #666; }
+        .price { color: #d84315; font-weight: bold; font-size: 1.3em; margin: 12px 0; }
+        button { background-color: #2e7d32; color: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-size: 0.95em; font-weight: bold; transition: 0.3s; }
+        button:hover { background-color: #1b5e20; }
+
+        /* Tentang Kami */
+        .about { background-color: #efebe9; padding: 50px 20px; text-align: center; }
+        .about p { max-width: 700px; margin: 0 auto; line-height: 1.7; font-size: 1.05em; }
+
+        /* Footer */
+        footer { text-align: center; padding: 30px 20px; background: #2c1b18; color: #ddd; }
+        footer p { margin: 5px 0; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">☕ Kopi Senja</a>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#tentang">Tentang</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1>Nikmati Kehangatan di Setiap Tegukan</h1>
+        <p>Kopi pilihan petani lokal yang diseduh sepenuh hati untuk menemani waktu santai maupun produktif Anda.</p>
+        <a href="#menu" class="btn-hero">Lihat Menu Kami</a>
+    </section>
+
+    <div class="container" id="menu">
+        <h2 class="section-title">Menu Favorit Kami</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=600&q=80" alt="Kopi Susu Gula Aren">
+                <h3>Kopi Susu Gula Aren</h3>
+                <p>Perpaduan espresso bold dengan susu segar dan gula aren organik asli.</p>
+                <div class="price">Rp 18.000</div>
+                <button onclick="pesan('Kopi Susu Gula Aren', '18.000')">Pesan via WhatsApp</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=600&q=80" alt="Americano Dingin">
+                <h3>Americano Dingin</h3>
+                <p>Biji kopi arabika pilihan dengan seduhan segar tanpa gula tambahan.</p>
+                <div class="price">Rp 15.000</div>
+                <button onclick="pesan('Americano Dingin', '15.000')">Pesan via WhatsApp</button>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=600&q=80" alt="Matcha Latte">
+                <h3>Matcha Latte</h3>
+                <p>Teh hijau Jepang premium berpadu dengan susu creamy yang lembut.</p>
+                <div class="price">Rp 22.000</div>
+                <button onclick="pesan('Matcha Latte', '22.000')">Pesan via WhatsApp</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="about" id="tentang">
+        <h2 class="section-title">Tentang Kopi Senja</h2>
+        <p>Kopi Senja hadir untuk memberikan pengalaman ngopi berkualitas dengan harga terjangkau. Melalui website ini, pelanggan dapat langsung memesan menu favorit tanpa biaya tambahan komisi aplikasi pihak ketiga.</p>
+    </section>
+
+    <footer>
+        <p><strong>Kopi Senja</strong> — Buka Setiap Hari: 09.00 - 22.00 WIB</p>
+        <p>&copy; 2026 Kopi Senja - Proyek UAS Business Cloud Design</p>
+    </footer>
+
+    <script>
+        function pesan(menu, harga) {
+            const nomorWA = "6281234567890"; // Ganti dengan nomor WA kamu (pakai 62 di depan)
+            const teks = `Halo Kopi Senja, saya mau pesan *${menu}* seharga Rp ${harga}.`;
+            const url = `https://wa.me/${nomorWA}?text=${encodeURIComponent(teks)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
